@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life Hub - Vikas Kapuganti</title>
+  <meta name="description" content="Personal life hub: daily tasks, habits and streaks, fitness, coding, research and EduMoon notes.">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#today">Life Hub</a>
+    <nav class="nav" id="nav">
+      <a href="#today" data-nav="today">Today</a>
+      <a href="#edumoon" data-nav="edumoon">EduMoon</a>
+      <a href="#" data-action="open-mysocial">Social media</a>
+      <a href="#coding" data-nav="coding">Coding</a>
+      <a href="#research" data-nav="research">Research</a>
+      <a href="#fitness" data-nav="fitness">Fitness</a>
+      <a href="#habits" data-nav="habits">Habits</a>
+      <a href="#settings" data-nav="settings">Settings</a>
+    </nav>
+    <span id="sync-status" class="sync-status"></span>
+  </header>
+
+  <main id="view" class="container"></main>
+
+  <div id="modal-root"></div>
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cloud.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
