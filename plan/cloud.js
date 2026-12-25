@@ -5,6 +5,8 @@
   const $ = i => document.getElementById(i);
   const code = (location.hash.match(/^#setup=([0-9a-f]{32})$/) || [])[1];
   if (code) history.replaceState(null, '', location.pathname);
+  // the setup link tapped while the page is already open
+  addEventListener('hashchange', () => { if (/^#setup=/.test(location.hash)) location.reload(); });
 
   const css = document.createElement('style');
   css.textContent = `#login{position:fixed;inset:0;z-index:99;overflow:auto;background:var(--pur);display:grid;place-items:center;padding:20px}#login[hidden]{display:none}#login form{background:#fff;border-radius:24px;padding:24px;width:100%;max-width:400px;display:grid;gap:14px}#login h1{font-size:30px;margin:0}#login p{margin:0}#login label{display:grid;gap:6px;font-weight:700}#login input{font:inherit;padding:12px;border:2px solid #DAD4F2;border-radius:12px;width:100%}#login button{font:inherit;text-align:center;font-weight:700;min-height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;cursor:pointer}#login button:disabled{opacity:.6}#lerr{color:var(--red);font-weight:700}#out{display:block;margin:8px auto 24px;font:inherit;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:44px;cursor:pointer}`;
@@ -55,7 +57,7 @@
 
   function form() {
     const box = document.createElement('div'); box.id = 'login';
-    box.innerHTML = `<form><h1>Vikas Life Plan</h1><p>${code ? 'Choose the email and password you will use to open your plan.' : 'Sign in to open your plan.'}</p><label>Email<input id="lmail" type="email" autocomplete="username" required></label><label>Password<input id="lpass" type="password" autocomplete="${code ? 'new-password' : 'current-password'}" minlength="8" required></label>${code ? '<p>Use at least 8 characters.</p>' : ''}<p id="lerr" role="alert" hidden></p><button>${code ? 'Save password and open' : 'Sign in'}</button></form>`;
+    box.innerHTML = `<form><h1>Vikas Life Plan</h1><p>${code ? 'Choose the email and password you will use to open your plan.' : 'Sign in to open your plan. First time here? Open the setup link from Claude first.'}</p><label>Email<input id="lmail" type="email" autocomplete="username" required></label><label>Password<input id="lpass" type="password" autocomplete="${code ? 'new-password' : 'current-password'}" minlength="8" required></label>${code ? '<p>Use at least 8 characters.</p>' : ''}<p id="lerr" role="alert" hidden></p><button>${code ? 'Save password and open' : 'Sign in'}</button></form>`;
     document.body.append(box);
     let made = !code;
     box.firstChild.onsubmit = async e => {
