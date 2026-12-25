@@ -16,6 +16,10 @@ Built by Vikas Kapuganti.
 - **Habits**: add your own habits and tick the last 7 days.
 - **Settings**: links to the team portal and MySocial, login status and backup.
 
+## Life Plan
+
+The `plan/` folder is a newer daily planner with a login: today, calendar, tasks, clients, fitness, food and diary. The page is public but holds no personal data. Everything is stored in Supabase and only the owner's account can read it.
+
 ## Run it
 
 It is plain HTML, CSS and JavaScript. No install needed.
